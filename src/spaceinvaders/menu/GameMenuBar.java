@@ -1,5 +1,7 @@
 package spaceinvaders.menu;
 
-public class GameMenuBar {
+import javax.swing.*;
+
+public class GameMenuBar extends JMenuBar {
     
 }
