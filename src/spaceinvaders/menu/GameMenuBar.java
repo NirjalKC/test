@@ -10,7 +10,11 @@ public class GameMenuBar extends JMenuBar {
     public GameMenuBar(spaceinvaders.SpaceInvadersUI ui){
         this.gameUI = ui;
         this.imageSelection = ui.imageSelection;
-        
+
+        JMenu shooterImageMenu = new JMenu("Shooter Image");
+        JMenu invaderImageMenu = new JMenu("Invader Image");
+        JMenu bulletTypeMenu = new JMenu("Bullet Type");
+        JMenu musicMenu = new JMenu("Music");
 
     }
 
