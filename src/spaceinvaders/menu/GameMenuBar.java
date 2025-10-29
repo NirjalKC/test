@@ -3,5 +3,9 @@ package spaceinvaders.menu;
 import javax.swing.*;
 
 public class GameMenuBar extends JMenuBar {
+
+    private spaceinvaders.SpaceInvadersUI gameUI;
+    private spaceinvaders.ImageSelection imageSelection;
+
     
 }
