@@ -7,5 +7,10 @@ public class GameMenuBar extends JMenuBar {
     private spaceinvaders.SpaceInvadersUI gameUI;
     private spaceinvaders.ImageSelection imageSelection;
 
+    public GameMenuBar(spaceinvaders.SpaceInvadersUI ui){
+
+
+    }
+
     
 }
