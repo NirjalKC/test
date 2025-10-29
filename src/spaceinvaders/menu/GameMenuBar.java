@@ -16,6 +16,11 @@ public class GameMenuBar extends JMenuBar {
         JMenu bulletTypeMenu = new JMenu("Bullet Type");
         JMenu musicMenu = new JMenu("Music");
 
+        this.add(shooterImageMenu);
+        this.add(invaderImageMenu);
+        this.add(bulletTypeMenu);
+        this.add(musicMenu);
+
     }
 
     
