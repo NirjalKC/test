@@ -24,6 +24,7 @@ public class ImageSelection {
 
     public void setGameImages() {
         setShooterImageFromResource("./resources/ShooterImage.png");
+        setInvaderImageFromResource("./resources/InvaderImage.png");
     }
 
     public void setShooterImageFromResource(String resourcePath) {
@@ -35,6 +36,18 @@ public class ImageSelection {
         }
 
     }
+
+    public void setInvaderImageFromResource(String resourcePath) {
+
+        Image img = loadImageFromResource(resourcePath);
+        if (img != null){
+            this.invaderImage = img;
+        } else {
+            GameExceptions.showErrorDialog("Failed to load default invader image: " + resourcePath);
+        }
+
+    }
+
 
     private Image loadImageFromResource(String resourcePath) {
        //try to load the image from the resource url
