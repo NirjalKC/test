@@ -26,6 +26,12 @@ public class ImageSelection {
         
     }
 
+    public void setShooterImageFromResource(String resourcePath) {
+    }
+
+    private Image loadImageFromResource(String resourcePath) {
+    }
+
     private static Image loadImage(String imageType, String defaultResourcePath) {
         String imageUrl = JOptionPane.showInputDialog(null,
                 "Enter URL for " + imageType + " image (or leave blank for default):");
