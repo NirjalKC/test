@@ -23,7 +23,7 @@ public class ImageSelection {
 
 
     public void setGameImages() {
-        
+        setShooterImageFromResource("./resources/ShooterImage.png");
     }
 
     public void setShooterImageFromResource(String resourcePath) {
