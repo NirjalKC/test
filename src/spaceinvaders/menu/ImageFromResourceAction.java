@@ -5,5 +5,9 @@ import java.awt.event.ActionListener;
 import spaceinvaders.ImageSelection;
 
 public class ImageFromResourceAction implements ActionListener {
+    private ImageSelection imageSelection;
+    private String resourcePath;
+    
+
     
 }
