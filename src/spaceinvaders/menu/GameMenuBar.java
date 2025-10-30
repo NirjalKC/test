@@ -16,11 +16,34 @@ public class GameMenuBar extends JMenuBar {
         JMenu bulletTypeMenu = new JMenu("Bullet Type");
         JMenu musicMenu = new JMenu("Music");
 
+        //shooter image 1
+        JMenuItem shooter1 = new JMenuItem("Default (Smiley)");
+        shooter1.addActionListener(
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/ShooterImage.png")
+        );
+
+        //shooter image 2
+        JMenuItem shooter2 = new JMenuItem("Default (Angry)"); 
+        shooter2.addActionListener(
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/InvaderImage.png")
+        );
+        
+        //shooter image 3
+        JMenuItem shooter3 = new JMenuItem("Default (Dragon)");
+        shooter3.addActionListener(
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/MyThirdImage.png")
+        );  
+
         this.add(shooterImageMenu);
         this.add(invaderImageMenu);
         this.add(bulletTypeMenu);
         this.add(musicMenu);
 
+
+        shooterImageMenu.add(shooter1);
+        shooterImageMenu.add(shooter2);
+        shooterImageMenu.add(shooter3);
+        shooterImageMenu.addSeparator();
     }
 
     
