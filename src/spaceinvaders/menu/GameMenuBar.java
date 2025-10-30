@@ -70,6 +70,24 @@ public class GameMenuBar extends JMenuBar {
             new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/BulletType.png")
         );
 
+        //music 1
+        JMenuItem music1 = new JMenuItem("Default (Music)");
+        music1.addActionListener(
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png")
+        );
+        
+        //music 2
+        JMenuItem music2 = new JMenuItem("Default (Music)");
+        music2.addActionListener(
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png")
+        );
+
+        //music 3
+        JMenuItem music3 = new JMenuItem("Default (Music)");
+        music3.addActionListener(
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png")
+        );
+
         this.add(shooterImageMenu);
         this.add(invaderImageMenu);
         this.add(bulletTypeMenu);
@@ -90,6 +108,11 @@ public class GameMenuBar extends JMenuBar {
         bulletTypeMenu.add(bulletType2);
         bulletTypeMenu.add(bulletType3);
         bulletTypeMenu.addSeparator();
+
+        musicMenu.add(music1);
+        musicMenu.add(music2);
+        musicMenu.add(music3);
+        musicMenu.addSeparator();
     }
 
     
