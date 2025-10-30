@@ -27,9 +27,22 @@ public class ImageSelection {
     }
 
     public void setShooterImageFromResource(String resourcePath) {
+
     }
 
     private Image loadImageFromResource(String resourcePath) {
+       //try to load the image from the resource url
+        try {
+            URL resourceUrl = ImageSelection.class.getResource(resourcePath);
+            if (resourceUrl == null) { //throws an exception if the resource is not found
+                throw new IOException("Resource not found: " + resourcePath);
+            }
+            return ImageIO.read(resourceUrl); // Returns the image from the resource url
+        } catch (IOException e) { //catches the exception if the image fails to load
+            GameExceptions.showErrorDialog("Failed to load resource " + resourcePath + ": " + e.getMessage());
+        }
+        
+        return null; //null if the image fails to load
     }
 
     private static Image loadImage(String imageType, String defaultResourcePath) {
