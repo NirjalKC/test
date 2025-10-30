@@ -4,6 +4,7 @@ import java.awt.*;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URI;
+import java.net.URL;
 import java.net.URISyntaxException;
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -20,9 +21,9 @@ public class ImageSelection {
         return invaderImage;
     }
 
+
     public void setGameImages() {
-        shooterImage = loadImage("shooter", "./resources/ShooterImage.png");
-        invaderImage = loadImage("invader", "./resources/InvaderImage.png");
+        
     }
 
     private static Image loadImage(String imageType, String defaultResourcePath) {
