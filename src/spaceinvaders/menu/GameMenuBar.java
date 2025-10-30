@@ -32,7 +32,25 @@ public class GameMenuBar extends JMenuBar {
         JMenuItem shooter3 = new JMenuItem("Default (Dragon)");
         shooter3.addActionListener(
             new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/MyThirdImage.png")
-        );  
+        );
+        
+        //invader image 1
+        JMenuItem invader1 = new JMenuItem("Default (Smiley)");
+        invader1.addActionListener(
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/InvaderImage.png")
+        );
+        
+        //invader image 2
+        JMenuItem invader2 = new JMenuItem("Default (Angry)");
+        invader2.addActionListener(
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/InvaderImage.png")
+        );
+        
+        //invader image 3
+        JMenuItem invader3 = new JMenuItem("Default (Dragon)");
+        invader3.addActionListener( 
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/MyThirdImage.png")
+        );
 
         this.add(shooterImageMenu);
         this.add(invaderImageMenu);
