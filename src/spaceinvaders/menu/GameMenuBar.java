@@ -62,6 +62,11 @@ public class GameMenuBar extends JMenuBar {
         shooterImageMenu.add(shooter2);
         shooterImageMenu.add(shooter3);
         shooterImageMenu.addSeparator();
+
+        invaderImageMenu.add(invader1);
+        invaderImageMenu.add(invader2);
+        invaderImageMenu.add(invader3);
+        invaderImageMenu.addSeparator();
     }
 
     
