@@ -52,6 +52,24 @@ public class GameMenuBar extends JMenuBar {
             new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/MyThirdImage.png")
         );
 
+        //bullet type 1
+        JMenuItem bulletType1 = new JMenuItem("Default (Bullet)");
+        bulletType1.addActionListener(
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/BulletType.png")
+        );
+
+        //bullet type 2
+        JMenuItem bulletType2 = new JMenuItem("Default (Bullet)");
+        bulletType2.addActionListener(
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/BulletType.png")
+        );
+
+        //bullet type 3
+        JMenuItem bulletType3 = new JMenuItem("Default (Bullet)");
+        bulletType3.addActionListener(
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/BulletType.png")
+        );
+
         this.add(shooterImageMenu);
         this.add(invaderImageMenu);
         this.add(bulletTypeMenu);
@@ -67,6 +85,11 @@ public class GameMenuBar extends JMenuBar {
         invaderImageMenu.add(invader2);
         invaderImageMenu.add(invader3);
         invaderImageMenu.addSeparator();
+
+        bulletTypeMenu.add(bulletType1);
+        bulletTypeMenu.add(bulletType2);
+        bulletTypeMenu.add(bulletType3);
+        bulletTypeMenu.addSeparator();
     }
 
     
