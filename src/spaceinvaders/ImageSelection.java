@@ -27,6 +27,12 @@ public class ImageSelection {
     }
 
     public void setShooterImageFromResource(String resourcePath) {
+        Image img = loadImageFromResource(resourcePath);
+        if (img != null){
+            this.shooterImage = img;
+        } else {
+            GameExceptions.showErrorDialog("Failed to load default shooter image: " + resourcePath);
+        }
 
     }
 
