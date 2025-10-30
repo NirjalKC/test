@@ -8,6 +8,14 @@ public class ImageFromResourceAction implements ActionListener {
     private ImageSelection imageSelection;
     private String resourcePath;
     
+    public ImageFromResourceAction(ImageSelection imageSelection, String resourcePath) {
+        this.imageSelection = imageSelection;
+        this.resourcePath = resourcePath;
+    }
 
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        imageSelection.setShooterImageFromResource(resourcePath);
+    }
     
 }
