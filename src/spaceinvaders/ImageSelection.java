@@ -62,6 +62,20 @@ public class ImageSelection {
         
         return null; //null if the image fails to load
     }
+    private Image loadImageFromUrl(String urlString) {
+        try {
+            URI uri = new URI(urlString);
+            URL url = uri.toURL();
+            return ImageIO.read(url);
+        } catch (URISyntaxException e) {
+            GameExceptions.showErrorDialog("URL Syntax error for " + urlString + ": " + e.getMessage());
+        } catch (MalformedURLException e) {
+            GameExceptions.showErrorDialog("Malformed URL for " + urlString + ": " + e.getMessage());
+        } catch (IOException e) {
+            GameExceptions.showErrorDialog("Failed to load " + urlString + ": " + e.getMessage());
+        }
+        return null;
+    }
 
     // private static Image loadImage(String imageType, String defaultResourcePath) {
     //     String imageUrl = JOptionPane.showInputDialog(null,
