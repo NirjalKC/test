@@ -12,6 +12,7 @@ import javax.swing.*;
 public class ImageSelection {
     private Image shooterImage;
     private Image invaderImage;
+    private Image bulletImage;
 
     public Image getShooterImage() {
         return shooterImage;
