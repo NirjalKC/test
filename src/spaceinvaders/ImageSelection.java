@@ -62,6 +62,26 @@ public class ImageSelection {
         
         return null; //null if the image fails to load
     }
+    public void setShooterImageFromUrl(String url) {
+        Image img = loadImageFromUrl(url);
+        if (img != null) {
+            this.shooterImage = img;
+        }
+    }
+
+    public void setInvaderImageFromUrl(String url) {
+        Image img = loadImageFromUrl(url);
+        if (img != null) {
+            this.invaderImage = img;
+        }
+    }
+
+    public void setBulletImageFromUrl(String url) {
+        Image img = loadImageFromUrl(url);
+        if (img != null) {
+            this.bulletImage = img;
+        }
+    }
     private Image loadImageFromUrl(String urlString) {
         try {
             URI uri = new URI(urlString);
