@@ -6,10 +6,28 @@ import spaceinvaders.ImageSelection;
 
 public class ImageFromUrl implements ActionListener {
     private ImageSelection imageSelection;
-    private String url;
+    private String imageType;
 
     public ImageFromUrl(ImageSelection imageSelection, String url) {
         this.imageSelection = imageSelection;
-        this.url = url;
+        this.imageType = imageType;
+    }
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String url = JOptionPane.showInputDialog(null, "Enter URL for the " + imageType + " image:");
+
+        if (url != null && !url.isEmpty()) {
+            switch (imageType) {
+                case "Shooter":
+                    imageSelection.setShooterImageFromUrl(url);
+                    break;
+                case "Invader":
+                    imageSelection.setInvaderImageFromUrl(url);
+                    break;
+                case "Bullet":
+                    imageSelection.setBulletImageFromUrl(url);
+                    break;
+            }
+        }
     }
 }
