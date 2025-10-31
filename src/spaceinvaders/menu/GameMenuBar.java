@@ -33,7 +33,11 @@ public class GameMenuBar extends JMenuBar {
         shooter3.addActionListener(
             new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/MyThirdImage.png")
         );
-        
+        //shooter from url
+        JMenuItem shooter4 = new JMenuItem("Load from URL...");
+        shooter4.addActionListener(
+            new ImageFromUrl(imageSelection, "Shooter") // Pass "Shooter"
+        );
         //invader image 1
         JMenuItem invader1 = new JMenuItem("Default (Smiley)");
         invader1.addActionListener(
@@ -51,7 +55,11 @@ public class GameMenuBar extends JMenuBar {
         invader3.addActionListener( 
             new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/MyThirdImage.png")
         );
-
+        //invader from url
+        JMenuItem invader4 = new JMenuItem("Load from URL...");
+        invader4.addActionListener(
+            new ImageFromUrl(imageSelection, "Invader") // Pass "Invader"
+        );
         //bullet type 1
         JMenuItem bulletType1 = new JMenuItem("Default (Bullet)");
         bulletType1.addActionListener(
@@ -68,6 +76,11 @@ public class GameMenuBar extends JMenuBar {
         JMenuItem bulletType3 = new JMenuItem("Default (Bullet)");
         bulletType3.addActionListener(
             new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/BulletType.png")
+        );
+        //bullet from url
+        JMenuItem bullet4 = new JMenuItem("Load from URL...");
+        bullet4.addActionListener(
+            new ImageFromUrl(imageSelection, "Bullet") // Pass "Bullet"
         );
 
         //music 1
@@ -97,16 +110,19 @@ public class GameMenuBar extends JMenuBar {
         shooterImageMenu.add(shooter1);
         shooterImageMenu.add(shooter2);
         shooterImageMenu.add(shooter3);
+        shooterImageMenu.add(shooter4);
         shooterImageMenu.addSeparator();
 
         invaderImageMenu.add(invader1);
         invaderImageMenu.add(invader2);
         invaderImageMenu.add(invader3);
+        invaderImageMenu.add(invader4);
         invaderImageMenu.addSeparator();
 
         bulletTypeMenu.add(bulletType1);
         bulletTypeMenu.add(bulletType2);
         bulletTypeMenu.add(bulletType3);
+        bulletTypeMenu.add(bullet4);
         bulletTypeMenu.addSeparator();
 
         musicMenu.add(music1);
