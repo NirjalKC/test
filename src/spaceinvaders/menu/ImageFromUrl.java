@@ -9,7 +9,7 @@ public class ImageFromUrl implements ActionListener {
     private ImageSelection imageSelection;
     private String imageType;
 
-    public ImageFromUrl(ImageSelection imageSelection, String url) {
+    public ImageFromUrl(ImageSelection imageSelection, String imageType) {
         this.imageSelection = imageSelection;
         this.imageType = imageType;
     }

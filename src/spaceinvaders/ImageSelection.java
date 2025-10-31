@@ -7,7 +7,6 @@ import java.net.URI;
 import java.net.URL;
 import java.net.URISyntaxException;
 import javax.imageio.ImageIO;
-import javax.swing.*;
 
 public class ImageSelection {
     private Image shooterImage;
