@@ -1,12 +1,11 @@
 package spaceinvaders.menu;
-
-public class MusicPlayer {
-    import javax.sound.sampled.*;
+import javax.sound.sampled.*;
 import java.io.IOException;
 import java.net.URL;
 
 public class MusicPlayer {
     private Clip clip;
+    private boolean isPlaying = false;
 
     public void playMusic(String musicFilePath) {
         stop();
@@ -24,5 +23,15 @@ public class MusicPlayer {
             System.err.println("Error playing music: " + e.getMessage());
         }
     }
+        public void stop() {
+            if (clip != null) {
+                clip.stop();
+                clip.close();
+                isPlaying = false;
+            }
+        }
+        public boolean isPlaying() {
+            return isPlaying;
+        }
 }
-}
+
