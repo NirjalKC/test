@@ -85,6 +85,14 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
 
         this.requestFocusInWindow();
     }
+
+    public void stopGame(){
+        timer.stop();
+        restartButton.setVisible(true);
+        repaint();
+    }
+
+
     public MusicPlayer getMusicPlayer() {
         return musicPlayer;
     }
