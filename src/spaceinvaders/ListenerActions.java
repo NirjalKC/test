@@ -65,7 +65,8 @@ public class ListenerActions {
                     invaderboxIterator.remove();
                     
                     // Increase score
-                    game.getGameState().increaseScore();
+                    game.getGameState().increaseScore(); //score increase method commit
+
                     break;
                 }
             }
