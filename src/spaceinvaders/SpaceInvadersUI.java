@@ -133,7 +133,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         setBackground(Color.BLACK);
 
         if (getGameState().isGameOver()) {
-            //implementation remaining
+            paintingActions.drawGameOver(g, this);
 
         } else{
 
