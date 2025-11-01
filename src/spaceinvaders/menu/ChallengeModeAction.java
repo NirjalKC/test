@@ -18,6 +18,11 @@ public class ChallengeModeAction implements ActionListener {
         this.challengeModeOn = challengeModeOn;
     }
 
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        gameState.setChallengeMode(challengeModeOn);
+        gameUI.restartGame();
+    }
 
 
     
