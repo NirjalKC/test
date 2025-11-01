@@ -19,6 +19,13 @@ public class PaintingActions {
 
     }
 
+    public void drawScore(Graphics g, SpaceInvadersUI game) {
+        int score = game.getGameState().getScore();
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Arial", Font.BOLD, 20));
+        g.drawString("Score: " + score, 20, game.getHeight() - 20);
+    }
+
     public void drawInvaders(Graphics g, java.util.List<SpaceInvadersUI.InvaderBox> invaderboxes, Image invaderboxImage,
             SpaceInvadersUI game) {
         for (SpaceInvadersUI.InvaderBox invaderbox : invaderboxes) {
