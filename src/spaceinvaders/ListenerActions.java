@@ -7,6 +7,15 @@ import java.util.Iterator;
 public class ListenerActions {
 
     public void updatePositions(SpaceInvadersUI game) {
+        long currentTime = System.currentTimeMillis();
+        if (game.isFiring && (currentTime - game.getLastFireTime() > game.getFireCooldown())) {
+            int shooter_X_Coordinate = game.getShooter_X_Coordinate();
+            int shooter_width = game.getShooterWidth();
+            int shooter_height = game.getShooterHeight();
+            game.bullets.add(
+                    game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
+            game.setLastFireTime(currentTime); // Update the last fire time
+        }
         int shooter_X_Coordinate = game.getShooter_X_Coordinate();
         int shooter_Width = game.getShooterWidth();
         // Move shooter left or right
@@ -70,11 +79,7 @@ public class ListenerActions {
             game.moveRight = true;
         }
         if (key == KeyEvent.VK_SPACE) {
-            int shooter_X_Coordinate = game.getShooter_X_Coordinate();
-            int shooter_width = game.getShooterWidth();
-            int shooter_height = game.getShooterHeight();
-            game.bullets.add(
-                    game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
+            game.isFiring = true;
         }
     }
 
@@ -85,6 +90,9 @@ public class ListenerActions {
         }
         if (key == KeyEvent.VK_RIGHT) {
             game.moveRight = false;
+        }
+        if (key == KeyEvent.VK_SPACE) {
+            game.isFiring = false;
         }
     }
 }
