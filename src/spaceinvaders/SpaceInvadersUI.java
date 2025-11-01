@@ -5,6 +5,7 @@ import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.Random;
 import javax.swing.*;
+import spaceinvaders.menu.MusicPlayer;
 
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
 
@@ -20,6 +21,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
     public static int breakpointcounter = 0;
+    private MusicPlayer musicPlayer;
 
     // Constructor
     public SpaceInvadersUI() {
@@ -33,6 +35,12 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         listenerActions = new ListenerActions();
         imageSelection = new ImageSelection();
         paintingActions = new PaintingActions();
+        musicPlayer = new MusicPlayer();
+        musicPlayer.playMusic("/spaceinvaders/resources/background_music.wav");
+
+        setFocusable(true);
+        addKeyListener(this);
+        timer.start();
         // For debugging
 
         // Set images
