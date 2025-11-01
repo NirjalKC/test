@@ -32,15 +32,44 @@ public class ListenerActions {
             game.invaderboxes.add(game.new InvaderBox(x, 0, 40)); // Example size 40
         }
 
+        Rectangle shooterRect = new Rectangle(
+            game.getShooter_X_Coordinate(),
+            game.getHeight() - game.getShooterHeight(),
+            game.getShooterWidth(),
+            game.getShooterHeight()
+        );
+
         // Move invaderboxes down
         Iterator<SpaceInvadersUI.InvaderBox> invaderboxIterator = game.invaderboxes.iterator();
         while (invaderboxIterator.hasNext()) {
             SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
             invaderbox.y += 2;
+
+            //collision Detection
+
+            if (game.getGameState().isChallengeMode()) {
+                Rectangle invaderRect = new Rectangle(invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size);
+
+                if (shooterRect.intersects(invaderRect)) {
+                    //collision detected
+                    invaderboxIterator.remove(); 
+                    game.getGameState().decreaseHealth(); 
+                    
+                    //flash at the collision point
+                    Rectangle intersection = shooterRect.intersection(invaderRect);
+                    game.getGameState().triggerCollisionFlash(intersection);
+                }
+            }
+
+
+            
             if (invaderbox.y > game.getHeight()) {
                 invaderboxIterator.remove(); // Remove invaderboxes that go off the screen
             }
         }
+
+        
+
 
         // Move bullets up
         Iterator<SpaceInvadersUI.Bullet> bulletIterator = game.bullets.iterator();
@@ -63,6 +92,10 @@ public class ListenerActions {
                         new Rectangle(invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size))) {
                     bulletIterator.remove();
                     invaderboxIterator.remove();
+                    
+                    // Increase score
+                    game.getGameState().increaseScore(); //score increase method commit
+
                     break;
                 }
             }

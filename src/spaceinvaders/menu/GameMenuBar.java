@@ -1,20 +1,26 @@
 package spaceinvaders.menu;
 
 import javax.swing.*;
+import spaceinvaders.GameState;
 
 public class GameMenuBar extends JMenuBar {
 
     private spaceinvaders.SpaceInvadersUI gameUI;
     private spaceinvaders.ImageSelection imageSelection;
+    private GameState gameState;
 
     public GameMenuBar(spaceinvaders.SpaceInvadersUI ui){
         this.gameUI = ui;
         this.imageSelection = ui.imageSelection;
+        this.gameState = ui.getGameState();
+
+
 
         JMenu shooterImageMenu = new JMenu("Shooter Image");
         JMenu invaderImageMenu = new JMenu("Invader Image");
         JMenu bulletTypeMenu = new JMenu("Bullet Type");
         JMenu musicMenu = new JMenu("Music");
+        JMenu challengeMenu = new JMenu("Challenge Mode");
 
         //shooter image 1
         JMenuItem shooter1 = new JMenuItem("Default (Smiley)");
@@ -101,34 +107,53 @@ public class GameMenuBar extends JMenuBar {
             new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png", "Music")
         );
 
+        JMenuItem challengeOn = new JMenuItem("On");
+        challengeOn.addActionListener(
+            new ChallengeModeAction(gameState, gameUI, true)
+        );
+
+        
+        JMenuItem challengeOff = new JMenuItem("Off");
+        challengeOff.addActionListener(
+            new ChallengeModeAction(gameState, gameUI, false)
+        ); 
+
         this.add(shooterImageMenu);
         this.add(invaderImageMenu);
         this.add(bulletTypeMenu);
         this.add(musicMenu);
+        this.add(challengeMenu);
 
 
         shooterImageMenu.add(shooter1);
         shooterImageMenu.add(shooter2);
         shooterImageMenu.add(shooter3);
-        shooterImageMenu.add(shooter4);
         shooterImageMenu.addSeparator();
+        shooterImageMenu.add(shooter4);
+        
 
         invaderImageMenu.add(invader1);
         invaderImageMenu.add(invader2);
         invaderImageMenu.add(invader3);
-        invaderImageMenu.add(invader4);
         invaderImageMenu.addSeparator();
+        invaderImageMenu.add(invader4);
 
         bulletTypeMenu.add(bulletType1);
         bulletTypeMenu.add(bulletType2);
         bulletTypeMenu.add(bulletType3);
-        bulletTypeMenu.add(bullet4);
         bulletTypeMenu.addSeparator();
+        bulletTypeMenu.add(bullet4);
 
         musicMenu.add(music1);
         musicMenu.add(music2);
-        musicMenu.add(music3);
         musicMenu.addSeparator();
+        musicMenu.add(music3);
+
+
+        challengeMenu.add(challengeOn);
+        challengeMenu.add(challengeOff);
+        
+        
     }
 
     

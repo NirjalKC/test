@@ -19,11 +19,63 @@ public class PaintingActions {
 
     }
 
+    public void drawScore(Graphics g, SpaceInvadersUI game) {
+        int score = game.getGameState().getScore();
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Arial", Font.BOLD, 20));
+        g.drawString("Score: " + score, 20, game.getHeight() - 20);
+    }
+
+    public void drawHealth(Graphics g, SpaceInvadersUI game) {
+        // Only draw health if in challenge mode
+        if (game.getGameState().isChallengeMode()) {
+            int health = game.getGameState().getHealth();
+            
+            g.setColor(Color.RED);
+            g.setFont(new Font("Arial", Font.BOLD, 20));
+            
+            String healthText = "Health: " + health;
+            int stringWidth = g.getFontMetrics().stringWidth(healthText);
+            g.drawString(healthText, game.getWidth() - stringWidth - 20, game.getHeight() - 20);
+        }
+    }
+
+    public void drawCollisionFlash(Graphics g, SpaceInvadersUI game) {
+        Rectangle flashRect = game.getGameState().getActiveCollisionFlash();
+        if (flashRect != null) {
+            g.setColor(new Color(255, 0, 0, 150));
+            g.fillRect(flashRect.x, flashRect.y, flashRect.width, flashRect.height);
+        }
+    }
+
     public void drawInvaders(Graphics g, java.util.List<SpaceInvadersUI.InvaderBox> invaderboxes, Image invaderboxImage,
             SpaceInvadersUI game) {
         for (SpaceInvadersUI.InvaderBox invaderbox : invaderboxes) {
             g.drawImage(invaderboxImage, invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size, game);
         }
+    }
+    public void drawGameOver(Graphics g, SpaceInvadersUI game) {
+        String msg = "Game Over";
+        g.setColor(Color.RED);
+        g.setFont(new Font("Arial", Font.BOLD, 50));
+        
+        
+        FontMetrics fm = g.getFontMetrics();
+        int msgWidth = fm.stringWidth(msg);
+        int x = (game.getWidth() - msgWidth) / 2;
+        int y = (game.getHeight() / 2) - 50; 
+        
+        g.drawString(msg, x, y);
+
+        String scoreMsg = "Final Score: " + game.getGameState().getScore();
+        g.setFont(new Font("Arial", Font.BOLD, 25));
+        FontMetrics fmScore = g.getFontMetrics();
+        int scoreWidth = fmScore.stringWidth(scoreMsg);
+        int scoreX = (game.getWidth() - scoreWidth) / 2;
+        
+        g.drawString(scoreMsg, scoreX, y + 50);
+
+
     }
 
     public void drawBullets(Graphics g, java.util.List<SpaceInvadersUI.Bullet> bullets, SpaceInvadersUI game) {
