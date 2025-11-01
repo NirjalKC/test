@@ -13,6 +13,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     public ArrayList<InvaderBox> invaderboxes;
     public ArrayList<Bullet> bullets;
     public Random random;
+    public boolean isFiring;
+    private long lastFireTime = 0;
+    private final long fireCooldown = 200;
     public boolean moveLeft, moveRight;
     private final ListenerActions listenerActions;
     public final ImageSelection imageSelection;
@@ -109,6 +112,17 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
 
     public void setShooter_X_Coordinate(int shooter_X) {
         shooter_X_Coordinate = shooter_X;
+    }
+
+    public long getLastFireTime() {
+        return lastFireTime;
+    }
+
+    public long getFireCooldown() {
+        return fireCooldown;
+    }
+    public void setLastFireTime(long currentTime) { 
+        lastFireTime = currentTime;
     }
 
     // These are the characters or objects used in the game. Create a shooter class
