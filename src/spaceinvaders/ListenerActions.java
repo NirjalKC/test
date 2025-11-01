@@ -63,6 +63,9 @@ public class ListenerActions {
                         new Rectangle(invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size))) {
                     bulletIterator.remove();
                     invaderboxIterator.remove();
+                    
+                    // Increase score
+                    game.getGameState().increaseScore();
                     break;
                 }
             }
