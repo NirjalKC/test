@@ -16,6 +16,7 @@ public class ChallengeModeAction implements ActionListener {
         this.gameState = gameState;
         this.gameUI = gameUI;
         this.challengeModeOn = challengeModeOn;
+        System.out.println("Challenge mode set to: " + challengeModeOn);
     }
 
     @Override
