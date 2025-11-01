@@ -134,7 +134,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
 
         if (getGameState().isGameOver()) {
             //implementation remaining
-            
+
         } else{
 
             // Draw shooter (rectangle)
@@ -154,8 +154,8 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         // Draw score
         paintingActions.drawScore(g, this);
 
-         // Draw health 
-         paintingActions.drawHealth(g, this);
+        // Draw health 
+        paintingActions.drawHealth(g, this);
         
         
             
