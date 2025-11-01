@@ -26,6 +26,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     public static int breakpointcounter = 0;
     private MusicPlayer musicPlayer;
     private GameState gameState;
+    private JButton restartButton;
 
     // Constructor
     public SpaceInvadersUI() {
@@ -42,6 +43,15 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         gameState = new GameState();
         musicPlayer = new MusicPlayer();
         musicPlayer.playMusic("/spaceinvaders/resources/background_music.wav");
+
+        
+        this.setLayout(null); 
+        restartButton = new JButton("Restart");
+        restartButton.setBounds(250, 400, 100, 50); 
+        restartButton.setVisible(false);
+        restartButton.addActionListener(e -> restartGame()); 
+        this.add(restartButton);
+        
 
         setFocusable(true);
         addKeyListener(this);
