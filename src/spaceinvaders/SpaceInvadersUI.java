@@ -101,6 +101,10 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     // Perhaps change this to specifically look for timer event or move all code to
     // ListenerActions and add overloading
     public void actionPerformed(ActionEvent e) {
+        if (gameState.isGameOver()) {
+            stopGame();
+            return;
+        }
         listenerActions.updatePositions(this);
         repaint();
     }
