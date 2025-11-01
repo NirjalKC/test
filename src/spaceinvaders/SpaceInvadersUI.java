@@ -101,6 +101,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
 
         // Draw bullets (bullets)
         paintingActions.drawBullets(g, bullets,this);
+
+        // Draw score
+        paintingActions.drawScore(g, this);
     }
 
     public int getShooterWidth() {
