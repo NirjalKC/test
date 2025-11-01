@@ -18,6 +18,14 @@ public class GameState {
         this.isGameOver = false;
     }
 
+    // Score Methods
+    public void increaseScore() {
+        this.score++;
+    }
+
+    public int getScore() {
+        return score;
+    }
 
 
     
