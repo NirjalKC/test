@@ -15,7 +15,17 @@ public class ImageFromResourceAction implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        imageSelection.setShooterImageFromResource(resourcePath);
+        switch (imageType) {
+            case "Shooter":
+                imageSelection.setShooterImageFromResource(resourcePath);
+                break;
+            case "Invader":
+                imageSelection.setInvaderImageFromResource(resourcePath);
+                break;
+            case "Bullet":
+                imageSelection.setBulletImageFromResource(resourcePath);
+                break;
+        }
     }
     
 }
