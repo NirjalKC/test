@@ -21,6 +21,9 @@ public class ImageSelection {
         return invaderImage;
     }
 
+    public Image getBulletImage() {
+        return bulletImage;
+    }
 
     public void setGameImages() {
         setShooterImageFromResource("./resources/ShooterImage.png");
@@ -46,6 +49,14 @@ public class ImageSelection {
             GameExceptions.showErrorDialog("Failed to load default invader image: " + resourcePath);
         }
 
+    }
+    public void setBulletImageFromResource(String resourcePath) {
+        Image img = loadImageFromResource(resourcePath);
+        if (img != null){
+            this.bulletImage = img;
+        } else {
+            GameExceptions.showErrorDialog("Failed to load default bullet image: " + resourcePath);
+        }
     }
 
     private Image loadImageFromResource(String resourcePath) {

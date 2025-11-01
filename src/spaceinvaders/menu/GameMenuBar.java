@@ -19,19 +19,19 @@ public class GameMenuBar extends JMenuBar {
         //shooter image 1
         JMenuItem shooter1 = new JMenuItem("Default (Smiley)");
         shooter1.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/ShooterImage.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/ShooterImage.png", "Shooter")
         );
 
         //shooter image 2
         JMenuItem shooter2 = new JMenuItem("Default (Angry)"); 
         shooter2.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/InvaderImage.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/InvaderImage.png", "Shooter")
         );
         
         //shooter image 3
         JMenuItem shooter3 = new JMenuItem("Default (Dragon)");
         shooter3.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/MyThirdImage.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/MyThirdImage.png", "Shooter")
         );
         //shooter from url
         JMenuItem shooter4 = new JMenuItem("Load from URL...");
@@ -41,19 +41,19 @@ public class GameMenuBar extends JMenuBar {
         //invader image 1
         JMenuItem invader1 = new JMenuItem("Default (Smiley)");
         invader1.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/InvaderImage.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/InvaderImage.png", "Invader")
         );
         
         //invader image 2
         JMenuItem invader2 = new JMenuItem("Default (Angry)");
         invader2.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/InvaderImage.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/InvaderImage.png", "Invader")
         );
         
         //invader image 3
         JMenuItem invader3 = new JMenuItem("Default (Dragon)");
         invader3.addActionListener( 
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/MyThirdImage.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/MyThirdImage.png", "Invader")
         );
         //invader from url
         JMenuItem invader4 = new JMenuItem("Load from URL...");
@@ -63,19 +63,19 @@ public class GameMenuBar extends JMenuBar {
         //bullet type 1
         JMenuItem bulletType1 = new JMenuItem("Default (Bullet)");
         bulletType1.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/BulletType.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/BulletType.png", "Bullet")
         );
 
         //bullet type 2
         JMenuItem bulletType2 = new JMenuItem("Default (Bullet)");
         bulletType2.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/BulletType.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/BulletType.png", "Bullet")
         );
 
         //bullet type 3
         JMenuItem bulletType3 = new JMenuItem("Default (Bullet)");
         bulletType3.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/BulletType.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/BulletType.png", "Bullet")
         );
         //bullet from url
         JMenuItem bullet4 = new JMenuItem("Load from URL...");
@@ -86,19 +86,19 @@ public class GameMenuBar extends JMenuBar {
         //music 1
         JMenuItem music1 = new JMenuItem("Default (Music)");
         music1.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png", "Music")
         );
         
         //music 2
         JMenuItem music2 = new JMenuItem("Default (Music)");
         music2.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png", "Music")
         );
 
         //music 3
         JMenuItem music3 = new JMenuItem("Default (Music)");
         music3.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png")
+            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png", "Music")
         );
 
         this.add(shooterImageMenu);
