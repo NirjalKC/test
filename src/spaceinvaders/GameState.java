@@ -27,6 +27,21 @@ public class GameState {
         return score;
     }
 
+    // Health Methods
+    public void decreaseHealth() {
+        if (isChallengeMode) {
+            this.health--;
+            if (this.health <= 0) {
+                this.health = 0;
+                this.isGameOver = true;
+            }
+        }
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
 
     
 }
