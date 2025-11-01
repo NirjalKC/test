@@ -40,6 +40,14 @@ public class PaintingActions {
         }
     }
 
+    public void drawCollisionFlash(Graphics g, SpaceInvadersUI game) {
+        Rectangle flashRect = game.getGameState().getActiveCollisionFlash();
+        if (flashRect != null) {
+            g.setColor(new Color(255, 0, 0, 150));
+            g.fillRect(flashRect.x, flashRect.y, flashRect.width, flashRect.height);
+        }
+    }
+
     public void drawInvaders(Graphics g, java.util.List<SpaceInvadersUI.InvaderBox> invaderboxes, Image invaderboxImage,
             SpaceInvadersUI game) {
         for (SpaceInvadersUI.InvaderBox invaderbox : invaderboxes) {
