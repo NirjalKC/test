@@ -66,6 +66,16 @@ public class PaintingActions {
         int y = (game.getHeight() / 2) - 50; 
         
         g.drawString(msg, x, y);
+
+        String scoreMsg = "Final Score: " + game.getGameState().getScore();
+        g.setFont(new Font("Arial", Font.BOLD, 25));
+        FontMetrics fmScore = g.getFontMetrics();
+        int scoreWidth = fmScore.stringWidth(scoreMsg);
+        int scoreX = (game.getWidth() - scoreWidth) / 2;
+        
+        g.drawString(scoreMsg, scoreX, y + 50);
+
+
     }
 
     public void drawBullets(Graphics g, java.util.List<SpaceInvadersUI.Bullet> bullets, SpaceInvadersUI game) {
