@@ -12,7 +12,7 @@ public class GameMenuBar extends JMenuBar {
     public GameMenuBar(spaceinvaders.SpaceInvadersUI ui){
         this.gameUI = ui;
         this.imageSelection = ui.imageSelection;
-        this.gameState = new GameState();
+        this.gameState = ui.getGameState();
 
 
 
@@ -111,6 +111,7 @@ public class GameMenuBar extends JMenuBar {
         challengeOn.addActionListener(
             new ChallengeModeAction(gameState, gameUI, true)
         );
+
         
         JMenuItem challengeOff = new JMenuItem("Off");
         challengeOff.addActionListener(

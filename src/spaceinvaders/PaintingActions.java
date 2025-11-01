@@ -26,6 +26,28 @@ public class PaintingActions {
         g.drawString("Score: " + score, 20, game.getHeight() - 20);
     }
 
+    public void drawHealth(Graphics g, SpaceInvadersUI game) {
+        // Only draw health if in challenge mode
+        if (game.getGameState().isChallengeMode()) {
+            int health = game.getGameState().getHealth();
+            
+            g.setColor(Color.RED);
+            g.setFont(new Font("Arial", Font.BOLD, 20));
+            
+            String healthText = "Health: " + health;
+            int stringWidth = g.getFontMetrics().stringWidth(healthText);
+            g.drawString(healthText, game.getWidth() - stringWidth - 20, game.getHeight() - 20);
+        }
+    }
+
+    public void drawCollisionFlash(Graphics g, SpaceInvadersUI game) {
+        Rectangle flashRect = game.getGameState().getActiveCollisionFlash();
+        if (flashRect != null) {
+            g.setColor(new Color(255, 0, 0, 150));
+            g.fillRect(flashRect.x, flashRect.y, flashRect.width, flashRect.height);
+        }
+    }
+
     public void drawInvaders(Graphics g, java.util.List<SpaceInvadersUI.InvaderBox> invaderboxes, Image invaderboxImage,
             SpaceInvadersUI game) {
         for (SpaceInvadersUI.InvaderBox invaderbox : invaderboxes) {

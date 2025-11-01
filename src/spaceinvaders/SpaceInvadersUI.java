@@ -132,18 +132,35 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         super.paintComponent(g);
         setBackground(Color.BLACK);
 
-        // Draw shooter (rectangle)
-        paintingActions.drawShooter(g, this);
+        if (getGameState().isGameOver()) {
+            //implementation remaining
 
-        // Draw falling invaderboxes (as images)
-        paintingActions.drawInvaders(g, invaderboxes, imageSelection.getInvaderImage(), this);
+        } else{
 
-        // Draw bullets (bullets)
-        paintingActions.drawBullets(g, bullets,this);
+            // Draw shooter (rectangle)
+            paintingActions.drawShooter(g, this);
 
+            // Draw falling invaderboxes (as images)
+            paintingActions.drawInvaders(g, invaderboxes, imageSelection.getInvaderImage(), this);
+
+            // Draw bullets (bullets)
+            paintingActions.drawBullets(g, bullets,this);
+
+            // Draw collision flash
+            paintingActions.drawCollisionFlash(g, this);
+
+        }
+        
         // Draw score
         paintingActions.drawScore(g, this);
+
+        // Draw health 
+        paintingActions.drawHealth(g, this);
+        
+        
+            
     }
+
 
     public int getShooterWidth() {
         return (shooter_width);

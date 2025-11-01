@@ -1,12 +1,19 @@
 package spaceinvaders;
 
+import java.awt.Rectangle;
+
 public class GameState {
     private int score;
     private int health;
     private boolean isChallengeMode;
     private boolean isGameOver; 
+
     
     private final int STARTING_HEALTH = 3;
+
+    private Rectangle collisionFlashRect;
+    private long collisionFlashStartTime;
+    private static final long FLASH_DURATION = 150; // 200ms
 
     public GameState() {
         resetGame();
@@ -16,6 +23,9 @@ public class GameState {
         this.score = 0;
         this.health = STARTING_HEALTH;
         this.isGameOver = false;
+        this.collisionFlashRect = null;
+        this.collisionFlashStartTime = 0;
+
     }
 
     // Score Methods
@@ -54,6 +64,22 @@ public class GameState {
 
     public boolean isGameOver() {
         return isGameOver;
+    }
+
+    public void triggerCollisionFlash(Rectangle collisionArea) {
+        this.collisionFlashRect = collisionArea;
+        this.collisionFlashStartTime = System.currentTimeMillis();
+    }
+
+    public Rectangle getActiveCollisionFlash() {
+        if (this.collisionFlashRect != null && 
+            (System.currentTimeMillis() - collisionFlashStartTime < FLASH_DURATION)) {
+            return this.collisionFlashRect;
+        } else {
+            // Flash is over, so clear it
+            this.collisionFlashRect = null;
+            return null;
+        }
     }
 
 
