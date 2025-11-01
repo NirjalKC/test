@@ -43,5 +43,19 @@ public class GameState {
     }
 
 
+    // Challenge Mode Methods
+    public void setChallengeMode(boolean isActive) {
+        this.isChallengeMode = isActive;
+    }
+
+    public boolean isChallengeMode() {
+        return isChallengeMode;
+    }
+
+    public boolean isGameOver() {
+        return isGameOver;
+    }
+
+
     
 }
