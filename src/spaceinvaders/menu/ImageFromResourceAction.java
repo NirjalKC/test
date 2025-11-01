@@ -7,10 +7,12 @@ import spaceinvaders.ImageSelection;
 public class ImageFromResourceAction implements ActionListener {
     private ImageSelection imageSelection;
     private String resourcePath;
+    private final String imageType;
     
-    public ImageFromResourceAction(ImageSelection imageSelection, String resourcePath) {
+    public ImageFromResourceAction(ImageSelection imageSelection, String resourcePath, String imageType) {
         this.imageSelection = imageSelection;
         this.resourcePath = resourcePath;
+        this.imageType = imageType;
     }
 
     @Override
