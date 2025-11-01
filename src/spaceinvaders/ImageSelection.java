@@ -21,6 +21,9 @@ public class ImageSelection {
         return invaderImage;
     }
 
+    public Image getBulletImage() {
+        return bulletImage;
+    }
 
     public void setGameImages() {
         setShooterImageFromResource("./resources/ShooterImage.png");
