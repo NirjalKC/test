@@ -54,6 +54,19 @@ public class PaintingActions {
             g.drawImage(invaderboxImage, invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size, game);
         }
     }
+    public void drawGameOver(Graphics g, SpaceInvadersUI game) {
+        String msg = "Game Over";
+        g.setColor(Color.RED);
+        g.setFont(new Font("Arial", Font.BOLD, 50));
+        
+        
+        FontMetrics fm = g.getFontMetrics();
+        int msgWidth = fm.stringWidth(msg);
+        int x = (game.getWidth() - msgWidth) / 2;
+        int y = (game.getHeight() / 2) - 50; 
+        
+        g.drawString(msg, x, y);
+    }
 
     public void drawBullets(Graphics g, java.util.List<SpaceInvadersUI.Bullet> bullets, SpaceInvadersUI game) {
         Image bulletImage = game.imageSelection.getBulletImage();
