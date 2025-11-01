@@ -25,6 +25,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private int shooter_X_Coordinate = 200;
     public static int breakpointcounter = 0;
     private MusicPlayer musicPlayer;
+    private GameState gameState;
 
     // Constructor
     public SpaceInvadersUI() {
@@ -38,6 +39,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         listenerActions = new ListenerActions();
         imageSelection = new ImageSelection();
         paintingActions = new PaintingActions();
+        gameState = new GameState();
         musicPlayer = new MusicPlayer();
         musicPlayer.playMusic("/spaceinvaders/resources/background_music.wav");
 
@@ -52,6 +54,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         setFocusable(true);
         addKeyListener(this);
         timer.start();
+    }
+    public GameState getGameState() {
+        return gameState;
     }
     public MusicPlayer getMusicPlayer() {
         return musicPlayer;
