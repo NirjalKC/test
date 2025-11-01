@@ -50,6 +50,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         addKeyListener(this);
         timer.start();
     }
+    public MusicPlayer getMusicPlayer() {
+        return musicPlayer;
+    }
 
     @Override
     // Perhaps change this to specifically look for timer event or move all code to
