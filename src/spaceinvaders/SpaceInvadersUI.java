@@ -10,7 +10,7 @@ import spaceinvaders.menu.MusicPlayer;
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
 
     private final Timer timer;
-    public ArrayList<InvaderBox> invaderboxes;
+    public ArrayList<Invader> invaderboxes;
     public ArrayList<Bullet> bullets;
     public Random random;
     public boolean isFiring;
@@ -19,10 +19,8 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     public boolean moveLeft, moveRight;
     private final ListenerActions listenerActions;
     public final ImageSelection imageSelection;
-    private final PaintingActions paintingActions;
-    private int shooter_width = 50;
-    private int shooter_height = 60;
-    private int shooter_X_Coordinate = 200;
+    private PaintUI paintUI;
+    private Shooter shooter;
     public static int breakpointcounter = 0;
     private MusicPlayer musicPlayer;
     private GameState gameState;
@@ -39,14 +37,14 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         moveRight = false;
         listenerActions = new ListenerActions();
         imageSelection = new ImageSelection();
-        paintingActions = new PaintingActions();
+        paintUI = new PaintUI();
         gameState = new GameState();
         musicPlayer = new MusicPlayer();
         new Thread(() -> {
             musicPlayer.playMusic("/spaceinvaders/resources/music.wav");
         }).start();
 
-        
+        shooter = new Shooter(200,0, 50, 60);        
         this.setLayout(null); 
         restartButton = new JButton("Restart");
         restartButton.setBounds(250, 400, 100, 50); 
@@ -71,13 +69,16 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         return gameState;
     }
 
+    public Shooter getShooter() {
+        return shooter;
+    }
 
     public void restartGame() {
         gameState.resetGame();
         invaderboxes.clear();
         bullets.clear();
       
-        setShooter_X_Coordinate(200);
+        shooter.setX(200);
         moveLeft = false;
         moveRight = false;
         isFiring = false;
@@ -103,10 +104,11 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     // Perhaps change this to specifically look for timer event or move all code to
     // ListenerActions and add overloading
     public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == timer) {
         if (gameState.isGameOver()) {
             stopGame();
             return;
-        }
+        }}
         listenerActions.updatePositions(this);
         repaint();
     }
@@ -129,55 +131,12 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     }
 
     @Override
-    // Let's move these methods into a separate PaintUI class
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        setBackground(Color.BLACK);
-
-        if (getGameState().isGameOver()) {
-            paintingActions.drawGameOver(g, this);
-
-        } else{
-
-            // Draw shooter (rectangle)
-            paintingActions.drawShooter(g, this);
-
-            // Draw falling invaderboxes (as images)
-            paintingActions.drawInvaders(g, invaderboxes, imageSelection.getInvaderImage(), this);
-
-            // Draw bullets (bullets)
-            paintingActions.drawBullets(g, bullets,this);
-
-            // Draw collision flash
-            paintingActions.drawCollisionFlash(g, this);
-
-        }
-        
-        // Draw score
-        paintingActions.drawScore(g, this);
-
-        // Draw health 
-        paintingActions.drawHealth(g, this);
-        
-        
-            
-    }
-
-
-    public int getShooterWidth() {
-        return (shooter_width);
-    }
-
-    public int getShooterHeight() {
-        return (shooter_height);
-    }
-
-    public int getShooter_X_Coordinate() {
-        return (shooter_X_Coordinate);
-    }
-
-    public void setShooter_X_Coordinate(int shooter_X) {
-        shooter_X_Coordinate = shooter_X;
+        int panelHeight = this.getHeight();
+        int shooterHeight = shooter.getHeight();
+        shooter.setY(panelHeight - shooterHeight);
+        paintUI.render(g, this);
     }
 
     public long getLastFireTime() {
@@ -191,28 +150,6 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         lastFireTime = currentTime;
     }
 
-    // These are the characters or objects used in the game. Create a shooter class
-    // thing.
-
-    // Inner class representing falling invaderboxes
-    public class InvaderBox {
-        int x, y, size;
-
-        public InvaderBox(int x, int y, int size) {
-            this.x = x;
-            this.y = y;
-            this.size = size;
-        }
-    }
-
-    // Inner class representing bullets (bullets)
-    // Look for Java bullet class
-    public class Bullet {
-        int x, y;
-
-        public Bullet(int x, int y) {
-            this.x = x;
-            this.y = y;
-        }
-    }
+    
 }
+

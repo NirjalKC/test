@@ -9,40 +9,37 @@ public class ListenerActions {
     public void updatePositions(SpaceInvadersUI game) {
         long currentTime = System.currentTimeMillis();
         if (game.isFiring && (currentTime - game.getLastFireTime() > game.getFireCooldown())) {
-            int shooter_X_Coordinate = game.getShooter_X_Coordinate();
-            int shooter_width = game.getShooterWidth();
-            int shooter_height = game.getShooterHeight();
+            Shooter shooter = game.getShooter();
             game.bullets.add(
-                    game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
+                     new Bullet(shooter.getX() + shooter.getWidth() / 2, game.getHeight() - shooter.getHeight()));
             game.setLastFireTime(currentTime); // Update the last fire time
         }
-        int shooter_X_Coordinate = game.getShooter_X_Coordinate();
-        int shooter_Width = game.getShooterWidth();
+        Shooter shooter =game.getShooter();
         // Move shooter left or right
-        if (game.moveLeft && shooter_X_Coordinate > 0) {
-            game.setShooter_X_Coordinate(shooter_X_Coordinate - 5);
+        if (game.moveLeft && shooter.getX() > 0) {
+            shooter.moveLeft(5);
         }
-        if (game.moveRight && shooter_X_Coordinate < game.getWidth() - shooter_Width) {
-            game.setShooter_X_Coordinate(shooter_X_Coordinate + 5);
+        if (game.moveRight && shooter.getX() < game.getWidth() - shooter.getWidth()) {
+            shooter.moveRight(5);
         }
 
         // Add new falling invaderboxs randomly
         if (game.random.nextInt(100) < 2) {
             int x = game.random.nextInt(game.getWidth());
-            game.invaderboxes.add(game.new InvaderBox(x, 0, 40)); // Example size 40
+            game.invaderboxes.add(new Invader(x, 0, 40)); // Example size 40
         }
 
         Rectangle shooterRect = new Rectangle(
-            game.getShooter_X_Coordinate(),
-            game.getHeight() - game.getShooterHeight(),
-            game.getShooterWidth(),
-            game.getShooterHeight()
+            shooter.getX(),
+            game.getHeight() - shooter.getHeight(),
+            shooter.getWidth(),
+            shooter.getHeight()
         );
 
         // Move invaderboxes down
-        Iterator<SpaceInvadersUI.InvaderBox> invaderboxIterator = game.invaderboxes.iterator();
+        Iterator<Invader> invaderboxIterator = game.invaderboxes.iterator();
         while (invaderboxIterator.hasNext()) {
-            SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
+           Invader invaderbox = invaderboxIterator.next();
             invaderbox.y += 2;
 
             //collision Detection
@@ -72,9 +69,9 @@ public class ListenerActions {
 
 
         // Move bullets up
-        Iterator<SpaceInvadersUI.Bullet> bulletIterator = game.bullets.iterator();
+        Iterator<Bullet> bulletIterator = game.bullets.iterator();
         while (bulletIterator.hasNext()) {
-            SpaceInvadersUI.Bullet bullet = bulletIterator.next();
+            Bullet bullet = bulletIterator.next();
             bullet.y -= 5;
             if (bullet.y < 0) {
                 bulletIterator.remove(); // Remove bullets that go off the screen
@@ -84,10 +81,10 @@ public class ListenerActions {
         // Check for bullet-invaderbox collisions
         bulletIterator = game.bullets.iterator();
         while (bulletIterator.hasNext()) {
-            SpaceInvadersUI.Bullet bullet = bulletIterator.next();
+            Bullet bullet = bulletIterator.next();
             invaderboxIterator = game.invaderboxes.iterator();
             while (invaderboxIterator.hasNext()) {
-                SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
+                Invader invaderbox = invaderboxIterator.next();
                 if (new Rectangle(bullet.x - 5, bullet.y, 10, 10).intersects(
                         new Rectangle(invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size))) {
                     bulletIterator.remove();
