@@ -20,9 +20,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private final ListenerActions listenerActions;
     public final ImageSelection imageSelection;
     private PaintUI paintUI;
-    private int shooter_width = 50;
-    private int shooter_height = 60;
-    private int shooter_X_Coordinate = 200;
+    private Shooter shooter;
     public static int breakpointcounter = 0;
     private MusicPlayer musicPlayer;
     private GameState gameState;
@@ -46,7 +44,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
             musicPlayer.playMusic("/spaceinvaders/resources/music.wav");
         }).start();
 
-        
+        shooter = new Shooter(200, this.getHeight() - 60, 50, 60);        
         this.setLayout(null); 
         restartButton = new JButton("Restart");
         restartButton.setBounds(250, 400, 100, 50); 
@@ -71,13 +69,16 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         return gameState;
     }
 
+    public Shooter getShooter() {
+        return shooter;
+    }
 
     public void restartGame() {
         gameState.resetGame();
         invaderboxes.clear();
         bullets.clear();
       
-        setShooter_X_Coordinate(200);
+        shooter.setX(200);
         moveLeft = false;
         moveRight = false;
         isFiring = false;
@@ -133,22 +134,6 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         paintUI.render(g, this);
-    }
-
-    public int getShooterWidth() {
-        return (shooter_width);
-    }
-
-    public int getShooterHeight() {
-        return (shooter_height);
-    }
-
-    public int getShooter_X_Coordinate() {
-        return (shooter_X_Coordinate);
-    }
-
-    public void setShooter_X_Coordinate(int shooter_X) {
-        shooter_X_Coordinate = shooter_X;
     }
 
     public long getLastFireTime() {
