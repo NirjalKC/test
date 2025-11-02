@@ -106,6 +106,12 @@ public class GameMenuBar extends JMenuBar {
             new MusicAction(musicPlayer, "/spaceinvaders/resources/music3.wav")
         );
 
+        //music from url
+        JMenuItem musicFromUrl = new JMenuItem("Load from URL...");
+        musicFromUrl.addActionListener(
+            new MusicFromUrlAction(musicPlayer)
+        );
+
         JMenuItem challengeOn = new JMenuItem("On");
         challengeOn.addActionListener(
             new ChallengeModeAction(gameState, gameUI, true)
@@ -146,6 +152,7 @@ public class GameMenuBar extends JMenuBar {
         musicMenu.add(music1);
         musicMenu.add(music2);
         musicMenu.add(music3);
+        musicMenu.add(musicFromUrl);
         musicMenu.addSeparator();
         
 
