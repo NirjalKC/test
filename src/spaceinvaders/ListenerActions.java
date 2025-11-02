@@ -29,7 +29,7 @@ public class ListenerActions {
         // Add new falling invaderboxs randomly
         if (game.random.nextInt(100) < 2) {
             int x = game.random.nextInt(game.getWidth());
-            game.invaderboxes.add(game.new InvaderBox(x, 0, 40)); // Example size 40
+            game.invaderboxes.add(new Invader(x, 0, 40)); // Example size 40
         }
 
         Rectangle shooterRect = new Rectangle(
@@ -40,9 +40,9 @@ public class ListenerActions {
         );
 
         // Move invaderboxes down
-        Iterator<SpaceInvadersUI.InvaderBox> invaderboxIterator = game.invaderboxes.iterator();
+        Iterator<Invader> invaderboxIterator = game.invaderboxes.iterator();
         while (invaderboxIterator.hasNext()) {
-            SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
+           Invader invaderbox = invaderboxIterator.next();
             invaderbox.y += 2;
 
             //collision Detection
@@ -87,7 +87,7 @@ public class ListenerActions {
             Bullet bullet = bulletIterator.next();
             invaderboxIterator = game.invaderboxes.iterator();
             while (invaderboxIterator.hasNext()) {
-                SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
+                Invader invaderbox = invaderboxIterator.next();
                 if (new Rectangle(bullet.x - 5, bullet.y, 10, 10).intersects(
                         new Rectangle(invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size))) {
                     bulletIterator.remove();

@@ -48,9 +48,9 @@ public class PaintingActions {
         }
     }
 
-    public void drawInvaders(Graphics g, java.util.List<SpaceInvadersUI.InvaderBox> invaderboxes, Image invaderboxImage,
+    public void drawInvaders(Graphics g, java.util.List<Invader> invaderboxes, Image invaderboxImage,
             SpaceInvadersUI game) {
-        for (SpaceInvadersUI.InvaderBox invaderbox : invaderboxes) {
+        for (Invader invaderbox : invaderboxes) {
             g.drawImage(invaderboxImage, invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size, game);
         }
     }
