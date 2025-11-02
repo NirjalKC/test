@@ -9,21 +9,18 @@ public class ListenerActions {
     public void updatePositions(SpaceInvadersUI game) {
         long currentTime = System.currentTimeMillis();
         if (game.isFiring && (currentTime - game.getLastFireTime() > game.getFireCooldown())) {
-            int shooter_X_Coordinate = game.getShooter_X_Coordinate();
-            int shooter_width = game.getShooterWidth();
-            int shooter_height = game.getShooterHeight();
+            Shooter shooter = game.getShooter();
             game.bullets.add(
-                     new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
+                     new Bullet(shooter.getX() + shooter.getWidth() / 2, game.getHeight() - shooter.getHeight()));
             game.setLastFireTime(currentTime); // Update the last fire time
         }
-        int shooter_X_Coordinate = game.getShooter_X_Coordinate();
-        int shooter_Width = game.getShooterWidth();
+        Shooter shooter =game.getShooter();
         // Move shooter left or right
-        if (game.moveLeft && shooter_X_Coordinate > 0) {
-            game.setShooter_X_Coordinate(shooter_X_Coordinate - 5);
+        if (game.moveLeft && shooter.getX() > 0) {
+            shooter.moveLeft(5);
         }
-        if (game.moveRight && shooter_X_Coordinate < game.getWidth() - shooter_Width) {
-            game.setShooter_X_Coordinate(shooter_X_Coordinate + 5);
+        if (game.moveRight && shooter.getX() < game.getWidth() - shooter.getWidth()) {
+            shooter.moveRight(5);
         }
 
         // Add new falling invaderboxs randomly
@@ -33,10 +30,10 @@ public class ListenerActions {
         }
 
         Rectangle shooterRect = new Rectangle(
-            game.getShooter_X_Coordinate(),
-            game.getHeight() - game.getShooterHeight(),
-            game.getShooterWidth(),
-            game.getShooterHeight()
+            shooter.getX(),
+            game.getHeight() - shooter.getHeight(),
+            shooter.getWidth(),
+            shooter.getHeight()
         );
 
         // Move invaderboxes down

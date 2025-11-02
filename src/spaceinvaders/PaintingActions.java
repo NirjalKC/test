@@ -10,12 +10,9 @@ public class PaintingActions {
 
     public void drawShooter(Graphics g, SpaceInvadersUI game) {
         Image shooter_image = game.imageSelection.getShooterImage();
-        int shooter_height = game.getShooterHeight();
-        int shooter_width = game.getShooterWidth();
-        int shooter_X_Coordinate = game.getShooter_X_Coordinate();
-        int shooter_Y_Coordinate = game.getHeight() - shooter_height;
+        Shooter shooter = game.getShooter();
 
-        g.drawImage(shooter_image, shooter_X_Coordinate, shooter_Y_Coordinate, shooter_width, shooter_height, game);
+        g.drawImage(shooter_image, shooter.getX(), shooter.getY(), shooter.getWidth(), shooter.getHeight(), game);
 
     }
 
