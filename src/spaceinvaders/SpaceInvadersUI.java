@@ -10,7 +10,7 @@ import spaceinvaders.menu.MusicPlayer;
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
 
     private final Timer timer;
-    public ArrayList<InvaderBox> invaderboxes;
+    public ArrayList<Invader> invaderboxes;
     public ArrayList<Bullet> bullets;
     public Random random;
     public boolean isFiring;
