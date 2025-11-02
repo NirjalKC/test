@@ -42,7 +42,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         paintingActions = new PaintingActions();
         gameState = new GameState();
         musicPlayer = new MusicPlayer();
-        musicPlayer.playMusic("/spaceinvaders/resources/music.wav");
+        new Thread(() -> {
+            musicPlayer.playMusic("/spaceinvaders/resources/music.wav");
+        }).start();
 
         
         this.setLayout(null); 
