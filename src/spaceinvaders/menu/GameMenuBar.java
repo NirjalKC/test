@@ -8,13 +8,13 @@ public class GameMenuBar extends JMenuBar {
     private spaceinvaders.SpaceInvadersUI gameUI;
     private spaceinvaders.ImageSelection imageSelection;
     private GameState gameState;
+    private MusicPlayer musicPlayer;
 
     public GameMenuBar(spaceinvaders.SpaceInvadersUI ui){
         this.gameUI = ui;
         this.imageSelection = ui.imageSelection;
         this.gameState = ui.getGameState();
-
-
+        this.musicPlayer = ui.getMusicPlayer();
 
         JMenu shooterImageMenu = new JMenu("Shooter Image");
         JMenu invaderImageMenu = new JMenu("Invader Image");
@@ -92,19 +92,24 @@ public class GameMenuBar extends JMenuBar {
         //music 1
         JMenuItem music1 = new JMenuItem("Default (Music)");
         music1.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png", "Music")
+            new MusicAction(musicPlayer, "/spaceinvaders/resources/music.wav")
         );
-        
         //music 2
         JMenuItem music2 = new JMenuItem("Default (Music)");
         music2.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png", "Music")
+            new MusicAction(musicPlayer, "/spaceinvaders/resources/music2.wav")
         );
 
         //music 3
         JMenuItem music3 = new JMenuItem("Default (Music)");
         music3.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png", "Music")
+            new MusicAction(musicPlayer, "/spaceinvaders/resources/music3.wav")
+        );
+
+        //music from url
+        JMenuItem musicFromUrl = new JMenuItem("Load from URL...");
+        musicFromUrl.addActionListener(
+            new MusicFromUrlAction(musicPlayer)
         );
 
         JMenuItem challengeOn = new JMenuItem("On");
@@ -146,8 +151,10 @@ public class GameMenuBar extends JMenuBar {
 
         musicMenu.add(music1);
         musicMenu.add(music2);
-        musicMenu.addSeparator();
         musicMenu.add(music3);
+        musicMenu.add(musicFromUrl);
+        musicMenu.addSeparator();
+        
 
 
         challengeMenu.add(challengeOn);
