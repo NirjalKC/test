@@ -175,15 +175,5 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
             this.size = size;
         }
     }
-
-    // Inner class representing bullets (bullets)
-    // Look for Java bullet class
-    public class Bullet {
-        int x, y;
-
-        public Bullet(int x, int y) {
-            this.x = x;
-            this.y = y;
-        }
-    }
 }
+
