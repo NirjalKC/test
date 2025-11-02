@@ -44,7 +44,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
             musicPlayer.playMusic("/spaceinvaders/resources/music.wav");
         }).start();
 
-        shooter = new Shooter(200, this.getHeight() - 60, 50, 60);        
+        shooter = new Shooter(200,0, 50, 60);        
         this.setLayout(null); 
         restartButton = new JButton("Restart");
         restartButton.setBounds(250, 400, 100, 50); 
@@ -133,6 +133,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
+        int panelHeight = this.getHeight();
+        int shooterHeight = shooter.getHeight();
+        shooter.setY(panelHeight - shooterHeight);
         paintUI.render(g, this);
     }
 
