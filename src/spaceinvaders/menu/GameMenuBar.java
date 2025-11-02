@@ -103,7 +103,7 @@ public class GameMenuBar extends JMenuBar {
         //music 3
         JMenuItem music3 = new JMenuItem("Default (Music)");
         music3.addActionListener(
-            new ImageFromResourceAction(imageSelection, "/spaceinvaders/resources/Music.png", "Music")
+            new MusicAction(musicPlayer, "/spaceinvaders/resources/music3.wav")
         );
 
         JMenuItem challengeOn = new JMenuItem("On");
