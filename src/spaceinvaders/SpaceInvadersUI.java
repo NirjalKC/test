@@ -19,7 +19,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     public boolean moveLeft, moveRight;
     private final ListenerActions listenerActions;
     public final ImageSelection imageSelection;
-    private final PaintingActions paintingActions;
+    private PaintUI paintUI;
     private int shooter_width = 50;
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
@@ -39,7 +39,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         moveRight = false;
         listenerActions = new ListenerActions();
         imageSelection = new ImageSelection();
-        paintingActions = new PaintingActions();
+        paintUI = new PaintUI();
         gameState = new GameState();
         musicPlayer = new MusicPlayer();
         new Thread(() -> {
