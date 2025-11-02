@@ -162,18 +162,6 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         lastFireTime = currentTime;
     }
 
-    // These are the characters or objects used in the game. Create a shooter class
-    // thing.
-
-    // Inner class representing falling invaderboxes
-    public class InvaderBox {
-        int x, y, size;
-
-        public InvaderBox(int x, int y, int size) {
-            this.x = x;
-            this.y = y;
-            this.size = size;
-        }
-    }
+    
 }
 
